@@ -3,8 +3,8 @@
 Free tools and notes for the engine ECU **WA12212970WWW / 22611-AM130** (program 4B44307106, CALID D1624EC3T), used in the
 2007 JDM Legacy BP5 with the EJ204. The CPU is a Renesas/Mitsubishi **M32170F4** with 512 KB of flash.
 
-A bad flash left one of these ECUs in an endless reset loop, dead on CAN and K-line. It was brought back through the JTAG pads on
-the board with a cheap USB adapter. Paid scripts exist for this job. This one is free.
+Bad flashes left two of these ECUs in an endless reset loop, dead on CAN and K-line. The stock program was written back through
+the JTAG pads on the board with a cheap USB adapter. Paid scripts exist for this job. This one is free.
 
 ![Board overview](images/01_board_overview.jpg)
 
@@ -13,14 +13,14 @@ the board with a cheap USB adapter. Paid scripts exist for this job. This one is
 | | State |
 |---|---|
 | Read the 512 KB flash over JTAG | works on a real ECU |
-| Erase, write and verify the flash over JTAG | works on a real ECU: three blocks written, whole flash compared, ECU boots and answers on CAN |
+| Erase, write and verify the flash over JTAG | works on two real ECUs: three blocks written, whole flash compared. Both boot and answer on CAN |
 | Read the serial EEPROM over JTAG | works on a real ECU |
 | Emulator of the ECU with crank, cams, analog inputs, CAN, K-line and EEPROM | runs the stock program, 16 of 16 signal tests pass |
 | Check of a modified ROM before flashing | catches the kind of patch that bricked this ECU |
 | Definitions: 741 tables, SSM parameters, fault codes, RAM, functions | see [docs/definitions.md](docs/definitions.md) for how sure each one is |
 | Read and write the EEPROM over CAN | emulator only, needs a patched program |
 
-The recovered ECU has been tested on the bench, not in the car yet.
+Both recovered ECUs were tested on the bench: identification, reading and clearing fault codes over CAN. They have not been in a car yet.
 
 ## Start here
 
@@ -28,7 +28,11 @@ The recovered ECU has been tested on the bench, not in the car yet.
 2. [docs/recovery.md](docs/recovery.md): read, write and verify, step by step.
 3. [docs/m32170-debug.md](docs/m32170-debug.md): how the undocumented M32170 debug port works.
 4. [docs/ecu.md](docs/ecu.md): memory map, factory CAN loader, CAN frames, inputs, EEPROM.
-5. [docs/emulator.md](docs/emulator.md): check a ROM before you flash it.
+5. [docs/software.md](docs/software.md): **how the engine program works**, with diagrams: airflow, fuel, ignition, knock, cams, throttle, idle, limiters, diagnostics.
+6. [docs/emulator.md](docs/emulator.md): how the emulator works and how to check a ROM before you flash it.
+7. [docs/software-checks.md](docs/software-checks.md): the emulator runs behind the software description.
+
+The same kind of description for a six-cylinder ECU: [subaru-outback-3.0r-d2uh003r](https://github.com/szojox/subaru-outback-3.0r-d2uh003r).
 
 ## Folders
 

@@ -1134,10 +1134,10 @@ address,type,group / notes,read by
 0D2DE,u16,,21094
 0D2E0,u16,,21094
 0D2E2,u16,,21094
-0D2E4,u16,,21638
-0D2E6,u16,,21638
-0D2E8,u16,,21638
-0D2EA,u16,,21638
+0D2E4,u16,"rev limiter MT, half of the cylinders; rpm = 120000000/x",21638
+0D2E6,u16,"rev limiter MT, all cylinders; rpm = 120000000/x",21638
+0D2E8,u16,"rev limiter AT, half of the cylinders; rpm = 120000000/x",21638
+0D2EA,u16,"rev limiter AT, all cylinders; rpm = 120000000/x",21638
 0D2EC,u16,Fuel: cut-off,2156C
 0D2EE,u16,,21E84
 0D302,u8,Fuel: cut-off hysteresis threshold for 804A82,20274
@@ -1146,8 +1146,8 @@ address,type,group / notes,read by
 0D306,u8,Fuel: cut-off,20274
 0D307,u8,Fuel: cut-off,20274
 0D308,u8,,2130C
-0D309,u8,,2137C
-0D30A,u8,,2137C
+0D309,u8,"fuel cut speed AT, x*2 km/h",2137C
+0D30A,u8,"fuel cut speed MT, x*2 km/h",2137C
 0D30B,u8,,2137C
 0D31C,u8,,20F48
 0D31D,u8,,20F48
@@ -1774,8 +1774,8 @@ address,type,group / notes,read by
 0F1D0,u16,,55F60
 0F1D2,u16,,55F60 56048
 0F1D4,u16,,55F60 56048
-0F1D6,u16,,55F60
-0F1D8,u16,,55F60
+0F1D6,u16,"throttle speed limit AT, x*0.1 km/h",55F60
+0F1D8,u16,"throttle speed limit MT, x*0.1 km/h",55F60
 0F1DA,u16,,55F60
 0F1DC,u16,,55F60
 0F24E,u8,,56CD0

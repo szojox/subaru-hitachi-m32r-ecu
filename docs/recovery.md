@@ -44,3 +44,4 @@ functions of this program and refuses to run on another one.
 | adapter does not answer | driver missing, or DIP switches changed after USB was plugged in |
 | all zeros or all F | no 12 V, a missing bridge, ground, or TRST low |
 | answers vary | long wires, unshielded TDI, poor supply |
+| IDCODE reads FFFFFFFE, but a scan without TDI gives 03220039 | TDI does not reach the CPU: broken wire, bad bridge A, or a short from TDI to TRST or 5 V |

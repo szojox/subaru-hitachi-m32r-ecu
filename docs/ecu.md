@@ -3,6 +3,27 @@
 Each fact says where it comes from: **hardware** (seen on a real ECU), **emulator** (the original program reacted to a given signal)
 or **code** (read from the disassembly only).
 
+```mermaid
+flowchart LR
+    S1(["crank and cam sensors"]):::sensor --> CPU
+    S2(["16 analog inputs<br/>airflow, pressure, pedal,<br/>temperatures, knock"]):::sensor --> CPU
+    S3(["switches"]):::sensor --> CPU
+    CPU["CPU M32170F4<br/>512 KB flash, 32 KB RAM"]:::calc
+    EE["EEPROM I201<br/>93C66, 512 bytes"]:::table <--> CPU
+    WD["watchdog<br/>on P7.0"]:::calc -- "reset" --> CPU
+    JT(["JTAG pads N002"]):::sensor <--> CPU
+    CPU --> O1(["injectors, coils"]):::out
+    CPU --> O2(["throttle motor,<br/>cam and EGR valves"]):::out
+    CPU <--> CAN(["CAN 500 kbit/s"]):::out
+    CPU <--> KL(["K-line"]):::out
+    classDef sensor fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef table fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef calc fill:#f3f4f6,stroke:#4b5563,color:#111827
+    classDef out fill:#dcfce7,stroke:#15803d,color:#111827
+```
+
+What the program does with these signals: [software.md](software.md).
+
 ## Parts
 
 - CPU M32170F4, 240 pins, big endian, 512 KB flash, 32 KB RAM at 0x804000-0x80BFFF, registers at 0x800000 (hardware)
@@ -30,6 +51,18 @@ The number at 0x8100 is a calibration constant, not a checksum. Tools that "corr
 The CPU fetches 32-bit words. A 32-bit instruction can only start at an address divisible by 4. A patch that puts a `BL` on an odd
 halfword gives an undefined instruction. The handler for that is a bare `RTE`, which returns to the same instruction, so the CPU
 hangs, the watchdog resets it and everything starts again.
+
+```mermaid
+flowchart TD
+    A(["patch puts a 32 bit instruction<br/>on an odd halfword"]):::sensor --> B["CPU: undefined instruction"]:::calc
+    B --> C["handler is a bare RTE"]:::calc --> B
+    C --> D["P7.0 stops toggling"]:::calc --> E["watchdog resets the CPU"]:::calc
+    E --> F["the program starts again<br/>and hangs again"]:::calc --> B
+    F --> G(["dead on CAN and K-line,<br/>only JTAG is left"]):::out
+    classDef sensor fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef calc fill:#f3f4f6,stroke:#4b5563,color:#111827
+    classDef out fill:#dcfce7,stroke:#15803d,color:#111827
+```
 
 ## Factory CAN loader
 

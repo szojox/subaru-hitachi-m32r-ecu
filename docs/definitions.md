@@ -15,13 +15,13 @@ CSV files with commas, UTF-8. Addresses are hexadecimal, data is big endian. The
 
 Confidence of a table:
 
-- **certain** (81): meaning and unit follow from the code or from an SSM parameter
-- **probable** (596): follows from where it is used; the group is reliable, the detail may be wrong
+- **certain** (80): meaning and unit follow from the code or from an SSM parameter
+- **probable** (597): follows from where it is used; the group is reliable, the detail may be wrong
 - **unknown** (64): only the address and the reading function are known
 
 For 115 tables the lookup was also run in the emulator and matched. That proves address, layout and axes, not the name.
 
-Main conversions: ignition (x-128)/2 degrees, lambda x/128, RPM axis x*50, load axis x*0.0302 g/rev, manifold pressure x*0.5333 kPa.
+Main conversions: base timing (x-80)*45/128 degrees before TDC, timing corrections x*45/128 degrees, lambda x/128, RPM axis x*50, load axis x*0.0302 g/rev, manifold pressure x*0.5333 kPa.
 Some tables exist twice, for automatic and manual gearbox. The state of an input pin selects them.
 
 After any change run `tools/fix_checksums.py`, then `emulator/verify_rom.py`.

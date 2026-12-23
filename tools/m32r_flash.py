@@ -110,7 +110,12 @@ class Flash(Jtag):
                       0xD2C00000 | check >> 16, 0x82E20000 | check & 0xFFFF, 0xA1420000)         # store r1 at check
             if self.get(check) == addr:
                 break
-            self.halt()                             # right after the stock program ran the first try can be ignored
+            # A freshly powered CPU ignored fed instructions on one ECU until MON_ACCESS had been taken through its other values.
+            for v in range(8):
+                self.halt()
+                self.write(MON_CODE, 32, MON_NOP)
+                self.write(MON_ACCESS, 4, v)
+            self.halt()
         else:
             raise Fail("the CPU does not execute the fed instructions")
         self.feed(0x1FC1F000)                                                                    # jmp r1

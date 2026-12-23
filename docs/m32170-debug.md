@@ -48,7 +48,9 @@ No extra programming voltage or MOD1 trick was needed on this board. The FP pin 
 
 ## CH347 notes
 
-- TDI has to change half a clock step before TMS. When both rise together, TCK picks up a glitch and values whose top bits are `10`
-  arrive damaged. It looks like a CPU that resets at random.
+- Edges on TDI and TMS couple into TCK and can make a false clock edge. The data then arrives shifted by one bit, and a CPU that is
+  read this way looks as if it resets at random. The tools let TDI and TMS rise only while TCK is high and fall only while it is
+  low, so the disturbance pushes TCK to the level it already has. On a second board this took the link from 15-520 bad
+  transfers in 600 to none, with the same wires.
 - Write every value twice and compare the echo before starting a write cycle. The tools do this.
 - OpenOCD hung with this adapter, so the tools talk to the vendor DLL with command 0xD2.

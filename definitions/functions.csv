@@ -146,27 +146,27 @@ address,group,description,confidence,tables read
 06AEC,,,not described,
 06C60,,,not described,
 070A0,,,not described,
-070BC,,,not described,
-070E4,,,not described,
-0711C,,,not described,
-07134,,,not described,
-07198,,,not described,
-071C8,,,not described,
-071EC,,,not described,
-07254,,,not described,
-07290,,,not described,
-072C0,,,not described,
-07308,,,not described,
-07320,,,not described,
+070BC,Library / system,"task, 1 ms",certain,
+070E4,Library / system,"task, 2 ms",certain,
+0711C,Library / system,"task, 4 ms",certain,
+07134,Library / system,"task, 10 ms",certain,
+07198,Library / system,"task, 10 ms",certain,
+071C8,Library / system,"task, 10 ms",certain,
+071EC,Library / system,"task, 10 ms",certain,
+07254,Library / system,"task, 10 ms",certain,
+07290,Library / system,"task, 20 ms",certain,
+072C0,Library / system,"task, 50 ms",certain,
+07308,Library / system,"task, 50 ms",certain,
+07320,Library / system,"task, 100 ms",certain,
 07338,,,not described,
-07368,Library / system,ROM checksum (SUM/XOR),certain,
+07368,Library / system,checksum of the whole flash,certain,
 073F8,,,not described,
-07464,,,not described,
+07464,Library / system,compares the flash checksum,certain,
 07520,,,not described,
 07554,,,not described,
 07564,,,not described,
-0757C,Library / system,checksum of block 0x6000,certain,
-075EC,,,not described,
+0757C,Library / system,checksum of 0x6000-0x7FFF,certain,
+075EC,Library / system,compares the 0x6000 checksum,certain,
 076A8,,,not described,
 076DC,,,not described,
 076EC,,,not described,
@@ -367,7 +367,7 @@ address,group,description,confidence,tables read
 14934,,,not described,
 149DC,,,not described,
 14B00,,,not described,
-14BCC,Sensors,load by throttle (alfa-N),probable,10392 103F2
+14BCC,Sensors,throttle history,certain,10392 103F2
 14E1C,,,not described,
 14ED8,Sensors,sensor conversion,unknown,10408
 14F88,,,not described,
@@ -508,7 +508,7 @@ address,group,description,confidence,tables read
 1E5A0,,,not described,
 1E5BC,Fuel: cranking,cranking fuel correction,probable,0D2CD
 1E5F0,,,not described,
-1E7EC,,,not described,
+1E7EC,Fuel: injection,injection time,certain,
 1E9D0,,,not described,
 1EA10,,,not described,
 1EA50,,,not described,
@@ -519,7 +519,7 @@ address,group,description,confidence,tables read
 1EE08,Load,load limit by RPM,probable,0A9B8
 1EE40,Fuel: injection,fuel correction by air temperature,probable,0D504
 1EE84,Fuel: enrichment,correction by temperature,unknown,0E592
-1EF00,,,not described,
+1EF00,Fuel: injection,injector dead time,certain,
 1EFB4,Fuel: enrichment,total enrichment limit by temperature,probable,0A820 0A840 0A862
 1F0BC,Fuel: base,fuel correction by RPM and load,certain,0BBBC
 1F118,Fuel: base,fuel correction by RPM and throttle,certain,0BD68 0BEE8
@@ -539,16 +539,16 @@ address,group,description,confidence,tables read
 20054,Fuel: enrichment,correction off (all zeros),unknown,0E7B6 0E7C6
 201D4,,,not described,
 20244,,,not described,
-20274,Fuel: cut-off,overrun fuel cut and resume,certain,0D33F 0D34F 0D35F 0D36F 0D3C3 0D3CB 0D3D3 0D3DB 0D3F2 0D3F6 0D3FA 0D3FE 0D402 0D406 0D40A 0D40E 0D412 0D416 0D41A 0D41E 0D43A 0D43E 0D442 0D446 0D44A 0D44E 0D46A 0D472
+20274,Fuel: cut-off,overrun fuel cut,certain,0D33F 0D34F 0D35F 0D36F 0D3C3 0D3CB 0D3D3 0D3DB 0D3F2 0D3F6 0D3FA 0D3FE 0D402 0D406 0D40A 0D40E 0D412 0D416 0D41A 0D41E 0D43A 0D43E 0D442 0D446 0D44A 0D44E 0D46A 0D472
 20F48,,,not described,
-21094,,,not described,
+21094,Fuel: injection,fuel cut for high rpm while standing,certain,
 2130C,,,not described,
-2137C,,,not described,
+2137C,Fuel: injection,fuel cut by speed,certain,
 21474,Fuel: cut-off,fuel resume by temperature,probable,0D30C
 2156C,Fuel: cut-off,cut-off condition by speed,probable,0D3E3
-21638,,,not described,
+21638,Fuel: injection,rev limiter,certain,
 21710,,,not described,
-21810,,,not described,
+21810,Fuel: injection,number of firing cylinders,certain,
 21A48,Torque,torque model,probable,
 21CB4,,,not described,
 21CD0,,,not described,
@@ -625,18 +625,18 @@ address,group,description,confidence,tables read
 264D8,,,not described,
 26550,,,not described,
 26590,,,not described,
-26640,Ignition,knock correction,probable,0A7FE
+26640,Ignition,coil timer driver,certain,0A7FE
 26DC8,,,not described,
 27024,,,not described,
 27100,,,not described,
-27250,,,not described,
+27250,Ignition,knock feedback,certain,
 274EC,,,not described,
 27510,,,not described,
 27670,,,not described,
 27740,,,not described,
-27760,,,not described,
-277E4,,,not described,
-27850,,,not described,
+27760,Ignition,IAM up,certain,
+277E4,Ignition,IAM down,certain,
+27850,Ignition,fine knock learning,certain,
 2795C,,,not described,
 279D8,,,not described,
 27A0C,,,not described,
@@ -649,7 +649,7 @@ address,group,description,confidence,tables read
 27E4C,,,not described,
 27E94,Ignition,maximum knock advance (KCA),certain,0A05A 0A1DA 0A35A 0A4DA 0A65A
 27F9C,,,not described,
-28000,,,not described,
+28000,Ignition,KCA x IAM,certain,
 28104,,,not described,
 28194,,,not described,
 28350,,,not described,
@@ -665,7 +665,7 @@ address,group,description,confidence,tables read
 28F7C,,,not described,
 2900C,,,not described,
 290FC,,,not described,
-291C8,,,not described,
+291C8,Fans,fan stage,certain,
 2947C,,,not described,
 294A8,,,not described,
 29668,,,not described,
@@ -1023,13 +1023,13 @@ address,group,description,confidence,tables read
 44984,Idle,target idle speed/flow by temperature,probable,0F744 0F754 0F7E4 0F7F4
 44A2C,,,not described,
 44A38,Idle,RPM raise after start,probable,0E11E 0E12E
-44A7C,,,not described,
+44A7C,Idle,idle state,certain,
 44C40,Idle,base flow by temperature,probable,0E308
 44CB4,Idle,base flow by temperature (fail-safe/start),probable,0E318
 44DEC,Idle,correction by ignition timing,probable,0E170 0E178 0E181
 44E74,,,not described,
 44F74,Idle,RPM raise after start,probable,0E11E 0E12E
-44FF8,,,not described,
+44FF8,Idle,final target idle speed,certain,
 459C8,,,not described,
 45AAC,,,not described,
 45B20,Idle,raise after start,probable,0DEBA 0DEDA 0E13E 0E14E
@@ -1075,17 +1075,17 @@ address,group,description,confidence,tables read
 49740,,,not described,
 498F8,,,not described,
 49910,,,not described,
-499C0,Ignition,timing correction for EGR,probable,0B744
+499C0,Ignition,blend of base timing maps A and B,certain,0B744
 49AB4,Ignition,timing correction by RPM,unknown,0B5AE 0B5C0
 49C40,,,not described,
 49C6C,,,not described,
 49CF0,Ignition,transient timing limit,unknown,0AE4E 0AE52 0AE56 0AE5A 0AE5E 0AE62 0AE66 0AE6A 0AE6E 0AE72
-4A01C,,,not described,
+4A01C,Ignition,final timing,certain,
 4A404,Ignition,timing correction by coolant temperature,probable,0B70D 0B715
 4A4C0,,,not described,
 4A550,,,not described,
 4A594,Ignition,base timing map,certain,0AEA0 0B020 0B1A0 0B320
-4A654,Ignition,timing limit by RPM,probable,0ADC0 0ADE0 0ADF0 0AE10 0AE25 0AE35
+4A654,Ignition,idle base timing,certain,0ADC0 0ADE0 0ADF0 0AE10 0AE25 0AE35
 4A870,Ignition,idle timing correction by load,probable,0B5CC 0B5DC 0B5FD 0B60D
 4A91C,Ignition,ignition retard for catalyst heating,probable,0B4D4 0B4E4 0B4F4 0B504 0B547 0B54F 0B557 0B55F 0B567 0B56F 0B577
 4B09C,,,not described,
@@ -1214,7 +1214,7 @@ address,group,description,confidence,tables read
 54E54,Throttle: check 2,check copy: torque shaping,probable,7F1A4 7FA15 7FA1D 7FA25 7FA2D 7FA35 7FA3D 7FA45 7FA4D 7FA55 7FA5D 7FA6D 7FA92 7FAA2 7FAB2 7FAC2 7FAD2 7FAE2 7FAF2 7FB02 7FB12 7FB22 7FB32 7FB42 7FB52 7FB62 7FB72 7FB82 7FB92 7FBA2 7FBB2 7FBC2 7FBD4 7F
 5581C,,,not described,
 55BC0,,,not described,
-55F60,,,not described,
+55F60,Throttle,vehicle speed limiter by torque,certain,
 56048,,,not described,
 56078,Electronic throttle,throttle target,probable,0EB5E 0EB7E 0EB8E 0EBCE 0EC0E 0F21E 0F2C1 0F2D3 0F2DB
 56650,,,not described,
@@ -1404,7 +1404,7 @@ address,group,description,confidence,tables read
 64F30,Lambda: control,rear sensor working range by load,probable,0866E 0867E 0868E 0869E
 65138,Lambda: control,control offset by flow,probable,086F5 086FD
 654F8,,,not described,
-65540,,,not described,
+65540,Lambda: control,rear sensor trim,certain,
 659EC,,,not described,
 65AFC,,,not described,
 65BBC,,,not described,
@@ -1438,16 +1438,16 @@ address,group,description,confidence,tables read
 69564,,,not described,
 6966C,,,not described,
 696D4,Fuel: base,open loop lambda target,certain,0C233 0C249 0C3C9 0C549 0C6FD
-69C4C,Lambda: control,rear sensor correction,probable,082D2 082E2 08302 08312 08342 08432 08442 0851C 08524 0852C
+69C4C,Lambda: control,lambda target conversion for secondary air,certain,082D2 082E2 08302 08312 08342 08432 08442 0851C 08524 0852C
 6A190,,,not described,
 6A31C,Rear O2 sensor,limit by temperature,probable,0E378
-6A6D0,,,not described,
-6A744,,,not described,
-6A7B8,,,not described,
-6A82C,,,not described,
-6A8A0,,,not described,
-6A920,,,not described,
-6A994,,,not described,
+6A6D0,Throttle,comparison of the two throttle calculations,certain,
+6A744,Throttle,comparison of the two throttle calculations,certain,
+6A7B8,Throttle,comparison of the two throttle calculations,certain,
+6A82C,Throttle,comparison of the two throttle calculations,certain,
+6A8A0,Throttle,comparison of the two throttle calculations,certain,
+6A920,Throttle,comparison of the two throttle calculations,certain,
+6A994,Throttle,comparison of the two throttle calculations,certain,
 6AA08,,,not described,
 6AA38,,,not described,
 6AA68,,,not described,
@@ -1482,13 +1482,13 @@ address,group,description,confidence,tables read
 6C0E0,VVT (AVCS),intake cam target angle,certain,0891A 08A9A 08CDC
 6C1E0,VVT (AVCS),AVCS controller,probable,08C3B 08CFB 08D0B 08D24 08D34
 6CB64,,,not described,
-6CBCC,,,not described,
+6CBCC,VVT (AVCS),valve current and duty,certain,
 6CD98,,,not described,
 6D1C0,,,not described,
 6D424,,,not described,
 6D688,,,not described,
 6D78C,,,not described,
-6D7EC,,,not described,
+6D7EC,VVT (AVCS),learning of the holding current,certain,
 6E054,,,not described,
 6E104,,,not described,
 6E154,,,not described,

@@ -2148,7 +2148,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x891A" flags="0x0">
-    <title>0891A AVCS target angle, map 1</title>
+    <title>0891A AVCS target angle, cold engine</title>
     <description>Confidence: certain. Functions: 6C0E0. Result: . Axis X: RPM. Axis Y: Load. Values without conversion.</description>
     <CATEGORYMEM index="0" category="28" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -2179,18 +2179,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x04" mmedaddress="0x891A" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="24" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X-128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x8A9A" flags="0x0">
-    <title>08A9A AVCS target angle, map 2</title>
+    <title>08A9A AVCS target angle, warm engine</title>
     <description>Confidence: certain. Functions: 6C0E0. Result: . Axis X: RPM. Axis Y: Load. Values without conversion.</description>
     <CATEGORYMEM index="0" category="28" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -2221,12 +2221,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x04" mmedaddress="0x8A9A" mmedelementsizebits="8" mmedrowcount="16" mmedcolcount="24" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X-128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -2432,7 +2432,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x8CDC" flags="0x0">
-    <title>08CDC Throttle threshold for AVCS full load</title>
+    <title>08CDC Throttle threshold for AVCS full load (not active in stock)</title>
     <description>Confidence: certain. Functions: 6C0E0. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="28" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -2664,7 +2664,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x8D82" flags="0x0">
-    <title>08D82 density/pressure correction (used in cranking fuel) -&gt; 805B8C</title>
+    <title>08D82 fuel correction by manifold and atmospheric pressure -&gt; 805B8C</title>
     <description>Confidence: probable. Functions: 1640C. Result: 805B8C. Axis X: RAM 805B8E. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -2698,7 +2698,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/32768">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -6852,7 +6852,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA05A" flags="0x0">
-    <title>0A05A KCA max., set 0 AT</title>
+    <title>0A05A KCA max.: EGR closed, AVCS allowed, AT</title>
     <description>Confidence: probable. Functions: 27E94. Result: . Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6888,13 +6888,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/2">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA1DA" flags="0x0">
-    <title>0A1DA KCA max., set 0 MT</title>
+    <title>0A1DA KCA max.: EGR closed, AVCS allowed, MT</title>
     <description>Confidence: probable. Functions: 27E94. Result: . Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6930,13 +6930,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/2">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA35A" flags="0x0">
-    <title>0A35A KCA max., set 1</title>
+    <title>0A35A KCA max.: EGR closed, AVCS not allowed</title>
     <description>Confidence: probable. Functions: 27E94. Result: . Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6972,13 +6972,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/2">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA4DA" flags="0x0">
-    <title>0A4DA KCA max., set 2</title>
+    <title>0A4DA KCA max.: EGR open, AVCS allowed</title>
     <description>Confidence: probable. Functions: 27E94. Result: . Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7014,13 +7014,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/2">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA65A" flags="0x0">
-    <title>0A65A KCA max., set 3</title>
+    <title>0A65A KCA max.: EGR open, AVCS not allowed</title>
     <description>Confidence: probable. Functions: 27E94. Result: . Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7056,13 +7056,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X/2">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA7FE" flags="0x0">
-    <title>0A7FE knock correction -&gt; 805EA6</title>
+    <title>0A7FE timing while cranking -&gt; 805EA6</title>
     <description>Confidence: probable. Functions: 26640. Result: 805EA6. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7091,7 +7091,7 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0xA7FE" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
@@ -7270,7 +7270,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA884" flags="0x0">
-    <title>0A884 knock sensor threshold/gain by cylinder (cyl./index 0) @3D518</title>
+    <title>0A884 lowest allowed knock background, cylinder 0</title>
     <description>Confidence: probable. Functions: 3D518. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7310,7 +7310,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA8A4" flags="0x0">
-    <title>0A8A4 knock sensor threshold/gain by cylinder (cyl./index 1) @3D518</title>
+    <title>0A8A4 lowest allowed knock background, cylinder 1</title>
     <description>Confidence: probable. Functions: 3D518. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7350,7 +7350,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA8C4" flags="0x0">
-    <title>0A8C4 knock sensor threshold/gain by cylinder (cyl./index 2) @3D518</title>
+    <title>0A8C4 lowest allowed knock background, cylinder 2</title>
     <description>Confidence: probable. Functions: 3D518. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7390,7 +7390,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA8E4" flags="0x0">
-    <title>0A8E4 knock sensor threshold/gain by cylinder (cyl./index 3) @3D518</title>
+    <title>0A8E4 lowest allowed knock background, cylinder 3</title>
     <description>Confidence: probable. Functions: 3D518. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7430,7 +7430,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA904" flags="0x0">
-    <title>0A904 knock sensor threshold/gain by cylinder (cyl./index 0) @3CF0C</title>
+    <title>0A904 knock limit (signal / background), cylinder 0</title>
     <description>Confidence: probable. Functions: 3CF0C. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7464,13 +7464,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA924" flags="0x0">
-    <title>0A924 knock sensor threshold/gain by cylinder (cyl./index 1) @3CF0C</title>
+    <title>0A924 knock limit (signal / background), cylinder 1</title>
     <description>Confidence: probable. Functions: 3CF0C. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7504,13 +7504,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA944" flags="0x0">
-    <title>0A944 knock sensor threshold/gain by cylinder (cyl./index 2) @3CF0C</title>
+    <title>0A944 knock limit (signal / background), cylinder 2</title>
     <description>Confidence: probable. Functions: 3CF0C. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7544,13 +7544,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA964" flags="0x0">
-    <title>0A964 knock sensor threshold/gain by cylinder (cyl./index 3) @3CF0C</title>
+    <title>0A964 knock limit (signal / background), cylinder 3</title>
     <description>Confidence: probable. Functions: 3CF0C. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7584,13 +7584,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X/256">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xA9A8" flags="0x0">
-    <title>0A9A8 knock window by RPM @3C920</title>
+    <title>0A9A8 minimum load for knock detection</title>
     <description>Confidence: probable. Functions: 3C920. Result: . Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7619,12 +7619,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xA9A8" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>g/rev</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.0302">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -8063,18 +8063,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0xAD96" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xADC0" flags="0x0">
-    <title>0ADC0 timing limit by RPM -&gt; 805E82</title>
+    <title>0ADC0 idle base timing by RPM (805CC5)</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E82. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8103,18 +8103,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xADC0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xADE0" flags="0x0">
-    <title>0ADE0 timing limit by RPM -&gt; 805E81</title>
+    <title>0ADE0 idle base timing by RPM (AT)</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E81. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8143,18 +8143,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xADE0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xADF0" flags="0x0">
-    <title>0ADF0 timing limit by RPM -&gt; 805E81</title>
+    <title>0ADF0 idle base timing by RPM (MT)</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E81. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8183,18 +8183,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xADF0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE10" flags="0x0">
-    <title>0AE10 timing limit by RPM -&gt; 805E83</title>
+    <title>0AE10 idle base timing by RPM (AT in gear)</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E83. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8223,18 +8223,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE10" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE25" flags="0x0">
-    <title>0AE25 timing limit by RPM -&gt; 805E87</title>
+    <title>0AE25 idle base timing by RPM</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E87. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8263,18 +8263,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE25" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE35" flags="0x0">
-    <title>0AE35 timing limit by RPM -&gt; 805E86</title>
+    <title>0AE35 idle base timing by RPM</title>
     <description>Confidence: probable. Functions: 4A654. Result: 805E86. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8303,18 +8303,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE35" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE4E" flags="0x0">
-    <title>0AE4E transient timing limit -&gt; 805E8C</title>
+    <title>0AE4E upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8343,18 +8343,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE4E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE52" flags="0x0">
-    <title>0AE52 transient timing limit -&gt; 805E8C</title>
+    <title>0AE52 upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8383,18 +8383,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE52" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE56" flags="0x0">
-    <title>0AE56 transient timing limit -&gt; 805E8C</title>
+    <title>0AE56 upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8423,18 +8423,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE56" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE5A" flags="0x0">
-    <title>0AE5A transient timing limit -&gt; 805E8C</title>
+    <title>0AE5A upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8463,18 +8463,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE5A" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE5E" flags="0x0">
-    <title>0AE5E transient timing limit -&gt; 805E8C</title>
+    <title>0AE5E upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8503,18 +8503,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE5E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE62" flags="0x0">
-    <title>0AE62 transient timing limit -&gt; 805E8C</title>
+    <title>0AE62 upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8543,18 +8543,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE62" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE66" flags="0x0">
-    <title>0AE66 transient timing limit -&gt; 805E8C</title>
+    <title>0AE66 upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8583,18 +8583,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE66" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE6A" flags="0x0">
-    <title>0AE6A transient timing limit -&gt; 805E8C</title>
+    <title>0AE6A upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8623,18 +8623,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE6A" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE6E" flags="0x0">
-    <title>0AE6E transient timing limit -&gt; 805E8C</title>
+    <title>0AE6E upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8663,18 +8663,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE6E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAE72" flags="0x0">
-    <title>0AE72 transient timing limit -&gt; 805E8C</title>
+    <title>0AE72 upper timing limit just after leaving idle -&gt; 805E8C</title>
     <description>Confidence: unknown. Functions: 49CF0. Result: 805E8C. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8703,18 +8703,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xAE72" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xAEA0" flags="0x0">
-    <title>0AEA0 Base timing, map A (805EA1)</title>
+    <title>0AEA0 Base timing A: EGR closed, AVCS allowed</title>
     <description>Confidence: certain. Functions: 4A594. Result: 805EA1. Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8750,13 +8750,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="(X-128)/2">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB020" flags="0x0">
-    <title>0B020 Base timing, map A, fail-safe mode</title>
+    <title>0B020 Base timing A: EGR closed, AVCS not allowed</title>
     <description>Confidence: certain. Functions: 4A594. Result: 805EA1. Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8792,13 +8792,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="(X-128)/2">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB1A0" flags="0x0">
-    <title>0B1A0 Base timing, map B (805EA0)</title>
+    <title>0B1A0 Base timing B: EGR open, AVCS allowed</title>
     <description>Confidence: certain. Functions: 4A594. Result: 805EA0. Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8834,13 +8834,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="(X-128)/2">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB320" flags="0x0">
-    <title>0B320 Base timing, map B, fail-safe mode</title>
+    <title>0B320 Base timing B: EGR open, AVCS not allowed</title>
     <description>Confidence: certain. Functions: 4A594. Result: 805EA0. Axis X: RPM. Axis Y: Load.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8876,7 +8876,7 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="(X-128)/2">
+      <MATH equation="(X-80)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9322,7 +9322,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB5AE" flags="0x0">
-    <title>0B5AE timing correction by RPM @49AB4</title>
+    <title>0B5AE timing damping by RPM change, idle only @49AB4</title>
     <description>Confidence: unknown. Functions: 49AB4. Result: . Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9351,18 +9351,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5AE" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-128)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB5C0" flags="0x0">
-    <title>0B5C0 timing correction by RPM @49AB4</title>
+    <title>0B5C0 timing damping by RPM change, idle only @49AB4</title>
     <description>Confidence: unknown. Functions: 49AB4. Result: . Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9391,18 +9391,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5C0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-128)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB5CC" flags="0x0">
-    <title>0B5CC idle timing correction by load -&gt; 805EC4</title>
+    <title>0B5CC idle timing retard by load -&gt; 805EC4</title>
     <description>Confidence: probable. Functions: 4A870. Result: 805EC4. Axis X: Load. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9431,18 +9431,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5CC" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB5DC" flags="0x0">
-    <title>0B5DC idle timing correction by load -&gt; 805EC4</title>
+    <title>0B5DC idle timing retard by load -&gt; 805EC4</title>
     <description>Confidence: probable. Functions: 4A870. Result: 805EC4. Axis X: Load. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9471,18 +9471,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5DC" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB5FD" flags="0x0">
-    <title>0B5FD idle timing correction by load -&gt; 805EC4</title>
+    <title>0B5FD idle timing retard by load -&gt; 805EC4</title>
     <description>Confidence: probable. Functions: 4A870. Result: 805EC4. Axis X: Load. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9511,18 +9511,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5FD" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB60D" flags="0x0">
-    <title>0B60D idle timing correction by load -&gt; 805EC4</title>
+    <title>0B60D idle timing retard by load -&gt; 805EC4</title>
     <description>Confidence: probable. Functions: 4A870. Result: 805EC4. Axis X: Load. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9551,12 +9551,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB60D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9602,7 +9602,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB646" flags="0x0">
-    <title>0B646 idle stabilisation by timing -&gt; 805ED7</title>
+    <title>0B646 idle speed too low: timing advance -&gt; 805ED7</title>
     <description>Confidence: probable. Functions: 4C594. Result: 805ED7. Axis X: Idle speed. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9631,18 +9631,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB646" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-128)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB656" flags="0x0">
-    <title>0B656 idle stabilisation by timing -&gt; 805ED7</title>
+    <title>0B656 idle speed too high: timing retard -&gt; 805ED7</title>
     <description>Confidence: probable. Functions: 4C594. Result: 805ED7. Axis X: Idle speed. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9671,12 +9671,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB656" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X-128)*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9844,7 +9844,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB70D" flags="0x0">
-    <title>0B70D timing correction by coolant temperature -&gt; 805EF6</title>
+    <title>0B70D timing retard when fuel comes back after a cut, AT -&gt; 805EF6</title>
     <description>Confidence: probable. Functions: 4A404. Result: 805EF6. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9873,18 +9873,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB70D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB715" flags="0x0">
-    <title>0B715 timing correction by coolant temperature -&gt; 805EF6</title>
+    <title>0B715 timing retard when fuel comes back after a cut, MT -&gt; 805EF6</title>
     <description>Confidence: probable. Functions: 4A404. Result: 805EF6. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9913,12 +9913,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB715" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -9953,18 +9953,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0xB720" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB730" flags="0x0">
-    <title>0B730 timing correction by coolant temperature -&gt; 805EFD</title>
+    <title>0B730 idle timing correction by coolant temperature -&gt; 805EFD</title>
     <description>Confidence: probable. Functions: 4CF8C. Result: 805EFD. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9993,18 +9993,18 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0xB730" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>°</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*45/128">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB744" flags="0x0">
-    <title>0B744 timing correction for EGR -&gt; 805F00</title>
+    <title>0B744 blend from base timing map A to B by EGR (0 = A, 128 = B) -&gt; 805F00</title>
     <description>Confidence: probable. Functions: 499C0. Result: 805F00. Axis X: EGR: correction. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10091,12 +10091,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x04" mmedaddress="0xB758" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>ms</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*0.064">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -10302,7 +10302,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB7FA" flags="0x0">
-    <title>0B7FA jerk damping (MT) -&gt; 8054FE</title>
+    <title>0B7FA absolute timing during jerk damping (MT) by coolant -&gt; 8054FE</title>
     <description>Confidence: probable. Functions: 4D524. Result: 8054FE. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10342,7 +10342,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB80A" flags="0x0">
-    <title>0B80A jerk damping (MT) -&gt; 8054FF</title>
+    <title>0B80A absolute timing during jerk damping (MT) by RPM -&gt; 8054FF</title>
     <description>Confidence: probable. Functions: 4D524. Result: 8054FF. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10944,7 +10944,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xB9EB" flags="0x0">
-    <title>0B9EB MAF correction (RPM x load)</title>
+    <title>0B9EB Manifold filling (RPM x stored air)</title>
     <description>Confidence: certain. Functions: 13BC8. Result: 805B6C. Axis X: RPM. Axis Y: RAM 805B5C. Values without conversion.</description>
     <CATEGORYMEM index="0" category="21" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11536,7 +11536,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC233" flags="0x0">
-    <title>0C233 open loop lambda target -&gt; 804895</title>
+    <title>0C233 throttle limit for overheat enrichment -&gt; 804895</title>
     <description>Confidence: certain. Functions: 696D4. Result: 804895. Axis X: RPM. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11592,7 +11592,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC249" flags="0x0">
-    <title>0C249 Lambda target, open loop, fail-safe mode</title>
+    <title>0C249 Lambda target, open loop, AVCS not allowed</title>
     <description>Confidence: certain. Functions: 696D4. Result: 804896. Axis X: RPM. Axis Y: Manifold pressure.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11634,7 +11634,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC3C9" flags="0x0">
-    <title>0C3C9 Lambda target, open loop, low IAM (knocking)</title>
+    <title>0C3C9 Lambda target, open loop, IAM below 8/16</title>
     <description>Confidence: certain. Functions: 696D4. Result: 804896. Axis X: RPM. Axis Y: Manifold pressure.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11676,7 +11676,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xC549" flags="0x0">
-    <title>0C549 Lambda target, open loop, normal</title>
+    <title>0C549 Lambda target, open loop, normal (IAM from 8/16)</title>
     <description>Confidence: certain. Functions: 696D4. Result: 804896. Axis X: RPM. Axis Y: Manifold pressure.</description>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14456,7 +14456,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xD54E" flags="0x0">
-    <title>0D54E injection control while cranking @1A2D0</title>
+    <title>0D54E limit for the counter 80B392 while cranking (not reached in stock)</title>
     <description>Confidence: probable. Functions: 1A2D0. Result: . Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16084,7 +16084,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xDA40" flags="0x0">
-    <title>0DA40 idle controller -&gt; 805288</title>
+    <title>0DA40 idle controller map (no effect in stock)</title>
     <description>Confidence: probable. Functions: 480BC. Result: 805288. Axis X: RAM 804A80. Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16126,7 +16126,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xDAE2" flags="0x0">
-    <title>0DAE2 idle controller -&gt; 805288</title>
+    <title>0DAE2 idle controller map (no effect in stock)</title>
     <description>Confidence: probable. Functions: 480BC. Result: 805288. Axis X: RAM 804A80. Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16168,7 +16168,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xDB84" flags="0x0">
-    <title>0DB84 idle controller -&gt; 805288</title>
+    <title>0DB84 idle controller map (no effect in stock)</title>
     <description>Confidence: probable. Functions: 480BC. Result: 805288. Axis X: RAM 804A80. Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16210,7 +16210,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xDC26" flags="0x0">
-    <title>0DC26 idle controller -&gt; 805288</title>
+    <title>0DC26 idle controller map (no effect in stock)</title>
     <description>Confidence: probable. Functions: 480BC. Result: 805288. Axis X: RAM 804A80. Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -17444,7 +17444,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE11E" flags="0x0">
-    <title>0E11E Idle speed raise, variant 1</title>
+    <title>0E11E idle air flow while cranking, AT</title>
     <description>Confidence: probable. Functions: 44A38 44F74. Result: 80533E. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -17484,7 +17484,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE12E" flags="0x0">
-    <title>0E12E Idle speed raise, variant 2</title>
+    <title>0E12E idle air flow while cranking, MT</title>
     <description>Confidence: probable. Functions: 44A38 44F74. Result: 80533E. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -18604,7 +18604,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE318" flags="0x0">
-    <title>0E318 base flow by temperature (fail-safe/start) -&gt; 805344</title>
+    <title>0E318 target idle speed by temperature -&gt; 805344</title>
     <description>Confidence: probable. Functions: 44CB4. Result: 805344. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -18649,12 +18649,12 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xE318" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units></units>
+      <units>rpm</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="(X+72)*6.25">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -18740,7 +18740,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE36D" flags="0x0">
-    <title>0E36D idle controller -&gt; 80538B</title>
+    <title>0E36D idle controller map (no effect in stock)</title>
     <description>Confidence: probable. Functions: 480BC. Result: 80538B. Axis X: RAM 805274. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -19488,7 +19488,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE592" flags="0x0">
-    <title>0E592 correction by temperature -&gt; 8054B5</title>
+    <title>0E592 correction by temperature -&gt; 8054B5 (no effect in stock)</title>
     <description>Confidence: unknown. Functions: 1EE84. Result: 8054B5. Axis X: Coolant temp. (copy). Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="17" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -20936,7 +20936,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE874" flags="0x0">
-    <title>0E874 cruise controller -&gt; 8058B2</title>
+    <title>0E874 cruise: road load torque by set speed -&gt; 8058B2</title>
     <description>Confidence: probable. Functions: 5B5E0. Result: 8058B2. Axis X: RAM 8057C4. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="27" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -20992,7 +20992,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE8D2" flags="0x0">
-    <title>0E8D2 torque &lt;-&gt; throttle angle conversion -&gt; 8056C8/8056D6</title>
+    <title>0E8D2 throttle opening -&gt; flow area -&gt; 8056D6</title>
     <description>Confidence: probable. Functions: 53EE0 56D94. Result: 8056C8 8056D6 8056F2. Axis X: RAM 8056D8. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21032,7 +21032,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xE91C" flags="0x0">
-    <title>0E91C Driver demand (16x16)</title>
+    <title>0E91C Engine torque (RPM x load ratio)</title>
     <description>Confidence: probable. Functions: 54210. Result: . Axis X: RPM (for the throttle). Axis Y: Throttle demand.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21074,7 +21074,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEB5E" flags="0x0">
-    <title>0EB5E throttle target -&gt; 8056E2</title>
+    <title>0EB5E switch point to direct pedal control near full load -&gt; 8056E2</title>
     <description>Confidence: probable. Functions: 56078. Result: 8056E2. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21114,7 +21114,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEB7E" flags="0x0">
-    <title>0EB7E throttle target -&gt; 8056E2</title>
+    <title>0EB7E switch point to direct pedal control near full load -&gt; 8056E2</title>
     <description>Confidence: probable. Functions: 56078. Result: 8056E2. Axis X: RAM 805700. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21154,7 +21154,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEB8E" flags="0x0">
-    <title>0EB8E throttle target -&gt; 8056CC</title>
+    <title>0EB8E load ratio -&gt; flow area per rpm -&gt; 8056CC</title>
     <description>Confidence: probable. Functions: 56078. Result: 8056CC. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21194,7 +21194,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEBCE" flags="0x0">
-    <title>0EBCE throttle target -&gt; 8056CC</title>
+    <title>0EBCE load ratio -&gt; flow area per rpm -&gt; 8056CC</title>
     <description>Confidence: probable. Functions: 56078. Result: 8056CC. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21234,7 +21234,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEC0E" flags="0x0">
-    <title>0EC0E throttle target -&gt; 8056D4/8056E6</title>
+    <title>0EC0E flow area -&gt; throttle angle -&gt; 8056E6</title>
     <description>Confidence: probable. Functions: 56078 56F14. Result: 8056D4 8056E6 8056F8 8056FC. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21274,7 +21274,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEC4E" flags="0x0">
-    <title>0EC4E torque &lt;-&gt; throttle angle conversion -&gt; 8056EC</title>
+    <title>0EC4E flow area per rpm -&gt; load ratio -&gt; 8056EC</title>
     <description>Confidence: probable. Functions: 53EE0. Result: 8056EC. Axis X: RAM 8056C8. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21314,7 +21314,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEC8E" flags="0x0">
-    <title>0EC8E torque &lt;-&gt; throttle angle conversion -&gt; 8056EC</title>
+    <title>0EC8E flow area per rpm -&gt; load ratio -&gt; 8056EC</title>
     <description>Confidence: probable. Functions: 53EE0. Result: 8056EC. Axis X: RAM 8056C8. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21474,7 +21474,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xED4E" flags="0x0">
-    <title>0ED4E Torque -&gt; throttle, map 1</title>
+    <title>0ED4E Driver demand AT (RPM x pedal)</title>
     <description>Confidence: probable. Functions: 53EE0. Result: 8056D8. Axis X: RPM (for the throttle). Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21516,7 +21516,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xEF4E" flags="0x0">
-    <title>0EF4E Torque -&gt; throttle, map 2</title>
+    <title>0EF4E Driver demand MT (RPM x pedal)</title>
     <description>Confidence: probable. Functions: 53EE0. Result: 8056D8. Axis X: RPM (for the throttle). Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -21558,7 +21558,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF21E" flags="0x0">
-    <title>0F21E throttle target @56078</title>
+    <title>0F21E throttle target @56078 (no effect in stock)</title>
     <description>Confidence: probable. Functions: 56078. Result: . Axis X: RPM (for the throttle). Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -22038,7 +22038,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF2C1" flags="0x0">
-    <title>0F2C1 throttle target -&gt; 805738</title>
+    <title>0F2C1 AT torque cap by pedal -&gt; 805738</title>
     <description>Confidence: probable. Functions: 56078. Result: 805738. Axis X: RAM 8055B2. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -22072,13 +22072,13 @@
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="X">
+      <MATH equation="X*20">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF2D3" flags="0x0">
-    <title>0F2D3 throttle target -&gt; 80573D</title>
+    <title>0F2D3 torque cap by RPM, AT (255 = off) -&gt; 80573D</title>
     <description>Confidence: probable. Functions: 56078. Result: 80573D. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -22118,7 +22118,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF2DB" flags="0x0">
-    <title>0F2DB throttle target -&gt; 80573D</title>
+    <title>0F2DB torque cap by RPM, MT (255 = off) -&gt; 80573D</title>
     <description>Confidence: probable. Functions: 56078. Result: 80573D. Axis X: unknown variable. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -23044,7 +23044,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF744" flags="0x0">
-    <title>0F744 target idle speed/flow by temperature ([AT]) -&gt; 805331</title>
+    <title>0F744 minimum idle air flow, AT -&gt; 805331</title>
     <description>Confidence: probable. Functions: 44984. Result: 805331. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -23100,7 +23100,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF754" flags="0x0">
-    <title>0F754 target idle speed/flow by temperature ([AT]) -&gt; 805330</title>
+    <title>0F754 maximum idle air flow, AT -&gt; 805330</title>
     <description>Confidence: probable. Functions: 44984. Result: 805330. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -23268,7 +23268,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF7E4" flags="0x0">
-    <title>0F7E4 target idle speed/flow by temperature ([MT]) -&gt; 805331</title>
+    <title>0F7E4 minimum idle air flow, MT -&gt; 805331</title>
     <description>Confidence: probable. Functions: 44984. Result: 805331. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -23324,7 +23324,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0xF7F4" flags="0x0">
-    <title>0F7F4 target idle speed/flow by temperature ([MT]) -&gt; 805330</title>
+    <title>0F7F4 maximum idle air flow, MT -&gt; 805330</title>
     <description>Confidence: probable. Functions: 44984. Result: 805330. Axis X: Coolant temp.. Axis Y: -. Values without conversion.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -28224,7 +28224,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7F590" flags="0x0">
-    <title>7F590 check copy: torque &lt;-&gt; angle conversion -&gt; 805DF2</title>
+    <title>7F590 check copy: driver demand AT</title>
     <description>Confidence: probable. Functions: 54074. Result: 805DF2. Axis X: RPM (check copy). Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="20" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -28266,7 +28266,7 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x7F790" flags="0x0">
-    <title>7F790 check copy: torque &lt;-&gt; angle conversion -&gt; 805DF2</title>
+    <title>7F790 check copy: driver demand MT</title>
     <description>Confidence: probable. Functions: 54074. Result: 805DF2. Axis X: RPM (check copy). Axis Y: unknown variable. Values without conversion.</description>
     <CATEGORYMEM index="0" category="20" />
     <XDFAXIS id="x" uniqueid="0x0">

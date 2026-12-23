@@ -37,7 +37,7 @@ class Jtag:
         if h in (None, 0, ctypes.c_void_p(-1).value) or not self.d.CH347Jtag_INIT(0, 0) & 1:
             raise Fail("the adapter does not answer: check USB and the DIP switches (M3)")
         self.d.CH347SetTimeout(0, 300, 300)
-        self.q, self.marks, self.tms = [], [], 1
+        self.q, self.marks, self.lines = [], [], 2
         self.reset()
         self.run()
 
@@ -58,29 +58,41 @@ class Jtag:
     def run(self):
         """Sends everything that is queued and returns the values of all data register scans.
 
-        TDI changes first and TMS half a step later. When both rise together, TCK picks up a glitch and every value
-        whose top bits are 10 arrives damaged."""
+        Edges on TDI and TMS couple into TCK and can make a false clock edge, which shifts the data by one bit. So lines rise
+        only while TCK is high and fall only while it is low: the disturbance then pushes TCK to where it already is.
+        The adapter returns one TDO sample for every byte with TCK high."""
+        packets, size = [], 100
+        bits = [tms << 1 | tdi << 4 for tms, tdi in self.q]
+        for i in range(0, len(bits), size):
+            part = bits[i:i + size]
+            b = bytearray((0x21 | self.lines, 0x21 | self.lines | part[0]))
+            cur = self.lines | part[0]
+            for k, v in enumerate(part, i):
+                n = v | (bits[k + 1] if k + 1 < len(bits) else 0)
+                b += bytes((0x20 | cur, 0x20 | v | cur & 0x10, 0x20 | v, 0x21 | v, 0x21 | n))      # 0x20 = TRST high, 1 = TCK
+                cur = n
+            self.lines = cur
+            packets.append((bytes((0xD2, len(b) & 255, len(b) >> 8)) + bytes(b), 5 + 2 * len(part)))
         out = []
-        for i in range(0, len(self.q), 120):
-            part = self.q[i:i + 120]
-            b = bytearray()
-            for tms, tdi in part:
-                v = 0x20 | tms << 1 | tdi << 4          # TRST high, TCK low
-                b += bytes((v & ~2 | self.tms << 1, v, v | 1, v | 1))
-                self.tms = tms
-            pk = bytes((0xD2, len(b) & 255, len(b) >> 8)) + bytes(b)
-            n = ctypes.c_ulong(len(pk))
-            ok = self.d.CH347WriteData(0, pk, ctypes.byref(n)) & 1 and n.value == len(pk)
-            got = b""
-            while ok and len(got) < 2 * len(part) + 3:
+        for i in range(0, len(packets), 4):             # four packets under way at once: most of the time is USB latency
+            group, got, want = packets[i:i + 4], b"", sum(n for _, n in packets[i:i + 4])
+            ok = True
+            for pk, _ in group:
+                n = ctypes.c_ulong(len(pk))
+                ok = ok and self.d.CH347WriteData(0, pk, ctypes.byref(n)) & 1 and n.value == len(pk)
+            while ok and len(got) < want:
                 buf, m = ctypes.create_string_buffer(1024), ctypes.c_ulong(512)
                 ok = self.d.CH347ReadData(0, buf, ctypes.byref(m)) & 1 and m.value
                 got += buf.raw[:m.value]
-            if not ok or got[0] != 0xD2 or len(got) != 2 * len(part) + 3:
-                self.q, self.marks, self.tms = [], [], 1
+            at = 0
+            for pk, n in group:                         # the header holds half the number of bytes sent
+                ok = ok and got[at] == 0xD2 and got[at + 1] | got[at + 2] << 8 == (len(pk) - 3) // 2
+                out += [x & 1 for x in got[at + 5:at + n:2]]
+                at += n
+            if not ok or len(got) != want:
+                self.q, self.marks, self.lines = [], [], 2
                 self.drain()
-                raise UsbFail("adapter communication error (%d of %d bytes)" % (len(got), 2 * len(part) + 3))
-            out += [x & 1 for x in got[4::2]]
+                raise UsbFail("adapter communication error (%d of %d bytes)" % (len(got), want))
         res = [sum(out[a + i] << i for i in range(n)) for a, n in self.marks]
         self.q, self.marks = [], []
         return res
