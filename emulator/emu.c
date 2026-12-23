@@ -1,6 +1,8 @@
 /* ECU 4B44307106 emulator - command line front end.
  *   emu run  ROM [--ms N] [--wdt MS] [--poke ADDR=VAL[:SZ]] [--hold ADDR=VAL[:SZ]] [--watch PC] [--tail N] [--sio] [--ports] [--prof]
  *              [--adc UNIT.CH=0..1023] [--port N=LEVEL] [--send CH@MS:HEX] [--can MS:ID:HEX] [--ram-out FILE]
+ *   emu serve ROM [options of run]   keep running in real time; CAN frames in on stdin ("7E0 0201000000000000"), out on stdout
+ *                                      also "H ADDR=VAL:SZ" holds a RAM value, "P ADDR=0:SZ" prints one
  *   emu pred ROM                      unit-test the 48 condition predicates the way 0x30FBC calls them
  *   emu cond ROM BITMAP_ADDR          run the real evaluator 0x30FBC on one bitmap
  *   emu cov  ROM MS                   print the flash words executed in the first MS milliseconds
@@ -9,12 +11,15 @@
 #include "board.h"
 #include <stdlib.h>
 #include <string.h>
+#include <poll.h>
+#include <time.h>
+#include <unistd.h>
 
 #define RET_MAGIC 0x7FF00u      /* inside the 0xFF padding; a call returns here */
 static u32 num(const char *s) { return (u32)strtoul(s, 0, 0); }
 
 typedef struct { u32 a, v; int sz; } Poke;
-static Poke holds[64]; static int nhold;
+static Poke holds[128]; static int nhold;
 static Poke parse_poke(const char *s) {
     Poke p = {0, 0, 1}; char *e; p.a = strtoul(s, &e, 0);
     if (*e == '=') p.v = strtoul(e + 1, &e, 0);
@@ -55,6 +60,29 @@ static struct { int id, n; double ms; u8 d[8]; } canmsg[512]; static int ncan;
 static struct { int id, n, cnt; double every, next; u8 d[8]; } canloop[8]; static int nloop;   /* cnt = byte used as a running counter */
 static struct { int ch, n; double ms; u8 d[256]; } hostmsg[16]; static int nhost;
 static int total_faults(void) { u64 f = 0; for (int i = 0; i < AN_COUNT; i++) f += cpu.an[i]; return f > 1000000 ? 1000000 : (int)f; }
+
+/* ---- serve: a live CAN bus on stdin and stdout, for testing a logger ---- */
+static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
+static bool serve_poll(void) {                         /* called every 0.5 ms of ECU time; false = stdin closed */
+    static char b[4096]; static int n; static double t0; static u64 i0;
+    struct pollfd p = { 0, POLLIN, 0 };
+    if (poll(&p, 1, 0) > 0) {
+        int k = read(0, b + n, sizeof b - 1 - n); if (k <= 0) return false;
+        n += k; b[n] = 0;
+        for (char *e; (e = strchr(b, '\n')); ) {
+            unsigned id, x; int off = 0, m = 0; u8 d[8]; *e = 0;
+            if (*b == 'H') { Poke h = parse_poke(b + 2); int i = 0; while (i < nhold && holds[i].a != h.a) i++; if (i < 128) { holds[i] = h; if (i == nhold) nhold++; } }
+            else if (*b == 'P') { Poke h = parse_poke(b + 2); printf("[peek] %06X = %u\n", h.a, mem_r(h.a, h.sz)); }
+            else             if (sscanf(b, "%x %n", &id, &off) >= 1) { for (char *h = b + off; m < 8 && sscanf(h, "%2x", &x) == 1; h += 2) { d[m++] = x; if (!h[1]) break; } can_host_send(id, d, m); }
+            n -= e + 1 - b; memmove(b, e + 1, n + 1);
+        }
+        if (n == sizeof b - 1) n = 0;
+    }
+    double t = now_ms(); if (!t0) t0 = t, i0 = cpu.icount;
+    double ahead = (cpu.icount - i0) / (CPU_MHZ * 1e3) - (t - t0);
+    if (ahead > 1) usleep(ahead * 1000); else if (ahead < -50) t0 = t, i0 = cpu.icount;      /* never faster than the real ECU */
+    return true;
+}
 
 /* ---- predicates ---- */
 typedef struct { bool ok; u32 ret; const char *why; int an; u64 n; } CallRes;
@@ -98,7 +126,7 @@ static int cmd_pred(void) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 3) { puts("usage: emu run|pred|cond|dis ROM ..."); return 1; }
+    if (argc < 3) { puts("usage: emu run|serve|pred|cond|cov|dis ROM ..."); return 1; }
     const char *cmd = argv[1];
     FILE *f = fopen(argv[2], "rb");
     if (!f || fread(flash, 1, FLASH_SIZE, f) != FLASH_SIZE) { printf("cannot read 512 KB from %s\n", argv[2]); return 1; }
@@ -127,7 +155,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--cov-out")) covout = v, i++;
         else if (!strcmp(a, "--watch") && nwatch < 32) watch[nwatch++] = num(v), i++;
         else if (!strcmp(a, "--poke") && npk < 64) pk[npk++] = parse_poke(v), i++;
-        else if (!strcmp(a, "--hold") && nhold < 64) holds[nhold++] = parse_poke(v), i++;
+        else if (!strcmp(a, "--hold") && nhold < 128) holds[nhold++] = parse_poke(v), i++;
         else if (!strcmp(a, "--send") && nhost < 16) {   /* CH@MS:HEX */
             int off = 0; if (sscanf(v, "%d@%lf:%n", &hostmsg[nhost].ch, &hostmsg[nhost].ms, &off) >= 2) {
                 unsigned x; for (char *h = v + off; sscanf(h, "%2x", &x) == 1; h += 2) { hostmsg[nhost].d[hostmsg[nhost].n++] = x; if (!h[1]) break; }
@@ -170,14 +198,18 @@ int main(int argc, char **argv) {
     }
     bool cov = !strcmp(cmd, "cov");                 /* cov ROM MS: addresses of executed words */
     if (cov) { ms = num(argv[3]); an_limit = 0; }
-    else if (strcmp(cmd, "run")) return 1;
+    bool serve = !strcmp(cmd, "serve");
+    if (serve) { trace_can = true; an_limit = 0; setvbuf(stdout, NULL, _IOLBF, 0); }
+    else if (!cov && strcmp(cmd, "run")) return 1;
 
     board.wdt_timeout = (u64)wdt * CPU_MHZ * 1000;
     board_reset(); cpu.pc = 0;
     for (int i = 0; i < npk; i++) mem_w(pk[i].a, pk[i].v, pk[i].sz);
     u64 end = (u64)ms * CPU_MHZ * 1000;
     u64 first_main = 0;
-    while (cpu.icount < end) {
+    u64 next_poll = 0;
+    while (serve || cpu.icount < end) {
+        if (serve && cpu.icount >= next_poll) { next_poll = cpu.icount + CPU_MHZ * 500; if (!serve_poll()) break; }
         if (nwatch) for (int i = 0; i < nwatch; i++) if (cpu.pc == watch[i] && !whit[i]++)
             printf("[watch] %05X first hit at %.3f ms lr=%05X\n", watch[i], cpu.icount / (CPU_MHZ * 1e3), cpu.r[14]);
         if (nhost && !(cpu.icount & 1023)) for (int i = 0; i < nhost; i++)

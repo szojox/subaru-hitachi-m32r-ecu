@@ -78,7 +78,7 @@ Service 34 only accepts addresses below 0x80000. The loader cannot take a progra
 The ECU sends 410, 411, 412 every 10 ms and 600 every 50 ms (emulator). Vehicle speed comes from frame 512 (emulator).
 Full list: [definitions/can.csv](../definitions/can.csv).
 
-`A8` does not read free addresses. The number is an index into the pointer table at 0x7C434 with 0x350 entries. `B8` writes only number 0x60 (code).
+`A8` does not read free addresses. The number is an index into the pointer table at 0x7C434 with 0x350 entries. Over CAN several values in one request work only if the first one is 0, see [logger.md](logger.md). `B8` writes only number 0x60 (code).
 
 ## Crank and cams
 

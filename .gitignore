@@ -4,3 +4,7 @@
 *.hex
 *.part
 __pycache__/
+logger/*.exe
+logger/logger.ini
+logger/logs/
+logger/test/out/

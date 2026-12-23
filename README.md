@@ -18,6 +18,7 @@ the JTAG pads on the board with a cheap USB adapter. Paid scripts exist for this
 | Emulator of the ECU with crank, cams, analog inputs, CAN, K-line and EEPROM | runs the stock program, 16 of 16 signal tests pass |
 | Check of a modified ROM before flashing | catches the kind of patch that bricked this ECU |
 | Definitions: 741 tables, SSM parameters, fault codes, RAM, functions | see [docs/definitions.md](docs/definitions.md) for how sure each one is |
+| CAN logger: 27 values to a CSV file, any J2534 interface | every column checked against the emulated ECU. Not used with a real ECU yet |
 | Read and write the EEPROM over CAN | emulator only, needs a patched program |
 
 Both recovered ECUs were tested on the bench: identification, reading and clearing fault codes over CAN. They have not been in a car yet.
@@ -31,6 +32,7 @@ Both recovered ECUs were tested on the bench: identification, reading and cleari
 5. [docs/software.md](docs/software.md): **how the engine program works**, with diagrams: airflow, fuel, ignition, knock, cams, throttle, idle, limiters, diagnostics.
 6. [docs/emulator.md](docs/emulator.md): how the emulator works and how to check a ROM before you flash it.
 7. [docs/software-checks.md](docs/software-checks.md): the emulator runs behind the software description.
+8. [docs/logger.md](docs/logger.md): record a drive to a CSV file.
 
 The same kind of description for a six-cylinder ECU: [subaru-outback-3.0r-d2uh003r](https://github.com/szojox/subaru-outback-3.0r-d2uh003r).
 
@@ -38,6 +40,7 @@ The same kind of description for a six-cylinder ECU: [subaru-outback-3.0r-d2uh00
 
 - `tools/` JTAG read, write and EEPROM tools (Windows, CH347 adapter), checksum fix, EEPROM gateway patch
 - `emulator/` the emulator in C and the tests in Python (Linux, or Windows with WSL)
+- `logger/` CAN logger for Windows, one C# file, with tests that need no car
 - `definitions/` CSV files and a TunerPro XDF
 - `images/` marked board photos
 - `rom/` empty; put your own dump there

@@ -153,6 +153,7 @@ sees those numbers.
 | Command | What it does |
 |---|---|
 | `run ROM [options]` | whole program from power-on |
+| `serve ROM [options]` | keeps running in real time, for testing a logger. CAN frames come in on stdin as `7E0 0201000000000000`, all frames of the ECU go to stdout. `H ADDR=VALUE:SIZE` holds a RAM value, `P ADDR=0:SIZE` prints one |
 | `cov ROM MS` | list of flash words that were executed in the first MS milliseconds |
 | `dis ROM ADDRESS LENGTH` | disassembler |
 | `pred ROM` | calls the 48 condition functions of the diagnosis one by one, with RAM full of zeros and full of ones |

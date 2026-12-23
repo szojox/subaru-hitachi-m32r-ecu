@@ -1165,6 +1165,8 @@ flowchart LR
 
 - SSM requests take **numbers from 0x000 to 0x34F**, not RAM addresses. A logger definition that reads raw RAM does not work with this ECU.
 - [ssm_parameters.csv](../definitions/ssm_parameters.csv) lists the parameters and the RAM byte behind each one.
+- Over CAN the ECU refuses a request for several values (`7F A8 12`) unless the first value is 0: `0x785FC` writes the first answer over the mode byte and checks that byte again. The [logger](logger.md) asks for a byte that is always 0 first. Over the K-line there is no such problem. `code`, `emulator`
+- OBD PID 44 (lambda target) is exactly 1.0 whenever the closed loop is active, also with a rich target. `code`, `emulator`
 - Identification, reading fault codes and clearing them work over CAN on two recovered ECUs on the bench (`hardware`).
 
 ## What to watch when you tune

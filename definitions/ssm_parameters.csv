@@ -141,7 +141,7 @@ SSM address (low),SSM address (high),name (FreeSSM),unit,FreeSSM conversion,RAM 
 13E,,Wheel Speed Rear Right,km/h,*1,-,,not supported,0E7C4 10D00
 13D,,Wheel Speed Front Left,km/h,*1,-,,not supported,0E7C4 10D00
 13C,,Wheel Speed Front Right,km/h,*1,-,,not supported,0E7C4 10D00
-199,,Knocking Correction,deg,-128/4,80B10F,,yes,12DB4 28000
+199,,Knocking Correction,deg,-128/2 in this ROM (FreeSSM: -128/4),80B10F,,yes,12DB4 28000
 0F9,,Learned Ignition Timing Correction,deg,/16,80B138,,yes,28000
 0F8,,Roughness Monitor Cylinder #6,(none),*1,-,,not supported,0E7C4 10D00
 0EF,,Roughness Monitor Cylinder #5,(none),*1,-,,not supported,0E7C4 10D00
