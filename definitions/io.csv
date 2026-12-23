@@ -1,0 +1,38 @@
+pin / channel,meaning,result in RAM,functions,evidence
+AD0.0,coolant temperature (NTC),80B126,15140,emulator
+AD0.1,intake air temperature (NTC),80B135,15870,emulator
+AD0.3,rear O2 sensor heater current,80B112,15CCC,emulator
+AD0.9,atmospheric pressure,,154D8 1623C,emulator
+AD1.0,manifold absolute pressure (MAP),80B134,14134,emulator
+AD1.1,secondary air pressure (SAI),,149DC,emulator
+AD1.2,battery voltage,80B12B,14F88,emulator
+AD1.5,air flow meter voltage (MAF),80B175,13394,emulator
+AD1.6,"accelerator pedal, main track",80B15B,50C68,emulator
+AD1.7,throttle motor supply voltage,,16140 59328,emulator
+AD1.8,"accelerator pedal, sub track",80B15C,50C68,emulator
+AD1.9,rear O2 sensor voltage,,15C10,emulator
+AD1.10,"throttle, main track",80B161,4F750 4F9D4,emulator
+AD1.12,"throttle, sub track (inverted)",80B162,4FB38,emulator
+AD1.13,left OCV current,,6E28C,emulator
+AD1.15,right OCV current,,6E28C,emulator
+AD0.11,not identified; reacts to voltage changes,8043F8,15FAC,emulator
+AD0.14,not identified; reacts to voltage changes,8057B8,5998C,emulator
+AD1.3,not identified; reacts to voltage changes,80B12A,15AA0,emulator
+AD1.4,not identified; reacts to voltage changes,8055F4,16140,emulator
+AD1.11,not identified; reacts to voltage changes,8055A2,4F750 4FA1C,emulator
+AD1.14,not identified; reacts to voltage changes,80590F,5E208,emulator
+AD0.4,not identified; the code reads this channel,,15F50,code
+AD0.5,not identified; the code reads this channel,,3CF0C,code
+AD0.6,not identified; the code reads this channel,,34D20,code
+P7.0,"external watchdog, toggles every 2 ms (250 Hz)",,56D8,hardware and emulator
+P7.1,signal toggled every 1.5 s with the engine stopped,,285D4,hardware and emulator
+P21.2,signal toggled every 1.72 s,,70DF0,hardware and emulator
+P2 maska 10,ignition switch on,,5ED48,emulator
+P15.4,EEPROM CS,,2E96C 2E98C,hardware
+P15.3,EEPROM CLK,,2E92C 2E94C,hardware
+P15.2,EEPROM DI,,2E8EC 2E90C,hardware
+P15.1,EEPROM DO,,2E89C,hardware
+P6 maska 04,gearbox type AT/MT,,,code
+TIN6,"crankshaft, wheel 36-2-2-2",80B092,18DD8 19180 192E4,emulator
+TIN7,camshaft 1,,18DD8,emulator
+TIN9,camshaft 2,,18DD8,emulator

@@ -1,0 +1,6 @@
+# No ROM or EEPROM dumps in this repository: they are copyrighted and hold a VIN
+*.bin
+*.BIN
+*.hex
+*.part
+__pycache__/

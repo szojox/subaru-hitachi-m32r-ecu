@@ -1,0 +1,14 @@
+direction,ID,period,meaning,RAM buffer,evidence
+receives,7E0 / 7DF,,"diagnostics (SSM and OBD), request",,hardware and emulator
+sends,7E8,,"diagnostics, answer",,hardware and emulator
+sends,"410, 411, 412",10 ms,engine ECU frames,,emulator
+sends,600,50 ms,engine ECU frame,,emulator
+receives,512,10 ms,"bytes 2-3 (low byte first) = vehicle speed, x0.05625 km/h; frames 513 and 501 are needed too",805416,emulator
+receives,420,,content not identified,8053EE,code
+receives,421,,content not identified,8053F6,code
+receives,422,,content not identified,8053FE,code
+receives,423,,content not identified,80540E,code
+receives,501,,content not identified,805406,code
+receives,513,,content not identified,80541E,code
+receives,514,,content not identified,805426,code
+receives,620,,content not identified,80542E,code

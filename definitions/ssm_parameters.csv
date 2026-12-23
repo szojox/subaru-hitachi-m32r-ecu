@@ -1,0 +1,174 @@
+SSM address (low),SSM address (high),name (FreeSSM),unit,FreeSSM conversion,RAM low,RAM high,supported,written by
+00F,00E,Engine Speed,rpm,/4,80B093,80B092,yes,174E0 1778C
+00D,,Manifold Absolute Pressure,kPa,*1,80B134,,yes,1453C
+00C,,Air/Fuel Learning #2,%,-128/128*100,-,,not supported,0E7C4 10D00
+00B,,Air/Fuel Correction #2,%,-128/128*100,-,,not supported,0E7C4 10D00
+00A,,Air/Fuel Learning #1,%,-128/128*100,80B0FA,,yes,25B70 3F078
+009,,Air/Fuel Correction #1,%,-128/128*100,80B100,,yes,65C58
+008,,Coolant Temperature,°C,-40,80B126,,yes,14FF8
+007,,Engine Load,%,/255*100,80B103,,yes,3F468
+01B,01A,Front O2 Sensor #2 Voltage,V,/200,-,,not supported,0E7C4 10D00
+019,018,Rear O2 Sensor Voltage,V,/200,80B099,80B098,yes,15C10
+017,016,Front O2 Sensor #1 Voltage,V,/200,-,,not supported,0E7C4 10D00
+015,,Throttle Opening Angle,%,/255*100,80B160,,yes,3F1C4
+014,013,Mass Air Flow,g/s,/100,80B0AD,80B0AC,yes,13BC8
+012,,Intake Air Temperature,°C,-40,80B135,,yes,3F104
+011,,Ignition Timing,deg,-128/2,80B152,,yes,3F044
+010,,Vehicle Speed,km/h,*1,80B12D,,yes,17884
+023,,Atmosphere Pressure,kPa,*1,80B0B5,,yes,1453C
+022,,Knocking Correction,deg,-128/2,-,,not supported,0E7C4 10D00
+021,,Fuel Injection #2 Pulse,ms,*256/1000,-,,not supported,0E7C4 10D00
+020,,Fuel Injection #1 Pulse,ms,*256/1000,80B119,,yes,1EA50
+01F,,Differential Pressure Sensor Voltage,V,/50,-,,not supported,0E7C4 10D00
+01E,,Throttle Sensor Voltage,V,/50,-,,not supported,0E7C4 10D00
+01D,,Air Flow Sensor Voltage,V,/50,80B175,,yes,134B4
+01C,,Battery Voltage,V,*2/25,80B12B,,yes,14F88
+02B,,Front O2 Sensor #1 Heater Current,A,/255*10,80B15E,,yes,15CCC
+02A,,Fuel Temperature,°C,-40,80B120,,yes,
+029,,Accelerator Pedal Travel,%,/255*100,80B15D,,yes,3F1C4
+028,,Learned Ignition Timing,deg,-128/2,80B154,,yes,28000
+027,,CO Adjustment Voltage,V,/50,-,,not supported,0E7C4 10D00
+026,,Fuel Tank Pressure,kPa,-128/40,80B118,,yes,
+025,,Pressure Differential Sensor,kPa,-128,-,,not supported,0E7C4 10D00
+024,,Manifold Relative Pressure,kPa,-128,80B0B9,,yes,1453C
+033,,Tumble Generator Valve (TGV) Position Sensor (Right),V,/50,-,,not supported,0E7C4 10D00
+032,,Canister Purge Control (CPC) Valve Duty Ratio,%,/255*100,80B0BF,,yes,4D8A4
+031,,Secondary Wastegate Duty Cycle,%,/255*100,-,,not supported,0E7C4 10D00
+030,,Primary Wastegate Duty Cycle,%,/255*100,-,,not supported,0E7C4 10D00
+02F,,Radiator Fan Control,%,*1,80B176,,yes,2900C
+02E,,Fuel Level Sensor Voltage,V,/50,80B173,,yes,15F50
+02D,,Front O2 Sensor #2 Heater Current,A,/255*10,-,,not supported,0E7C4 10D00
+02C,,Rear O2 Sensor Heater Current,A,/255*10,80B112,,yes,15CCC
+03B,,Fuel Pump Duty,%,/255*100,-,,not supported,0E7C4 10D00
+03A,,Alternator Duty,%,*1,80B156,,yes,3F1AC
+039,,Number of Exhaust Gas Recirculation (EGR) Steps,steps,*1,80B544,,yes,29C2C
+038,,Idle Speed Control (ISC) Valve Steps,steps,*1,-,,not supported,0E7C4 10D00
+037,,Air/Fuel Heater Duty,%,/255*100,-,,not supported,0E7C4 10D00
+036,,Air/Fuel Lean Correction,%,/255*100,-,,not supported,0E7C4 10D00
+035,,Idle Speed Control (ISC) Valve Duty Ratio,%,/2,-,,not supported,0E7C4 10D00
+034,,Tumble Generator Valve (TGV) Position Sensor (Left),V,/50,-,,not supported,0E7C4 10D00
+043,,Air/Fuel Sensor #2 Current,mA,-128/8,-,,not supported,0E7C4 10D00
+042,,Air/Fuel Sensor #1 Current,mA,-128/8,-,,not supported,0E7C4 10D00
+041,,"Oil Flow Control Solenoid Valve (OCV) Current (Left, Intake)",mA,*32,80B171,,yes,3F340
+040,,"Oil Flow Control Solenoid Valve (OCV) Current (Right, Intake)",mA,*32,80B172,,yes,3F340
+03F,,"Oil Flow Control Solenoid Valve (OCV) Duty (Left, Intake)",%,/255*100,80B16F,,yes,3F340
+03E,,"Oil Flow Control Solenoid Valve (OCV) Duty (Right, Intake)",%,/255*100,80B170,,yes,3F340
+03D,,"Variable Valve Timing (VVT) Advance Angle Amount (Left, Intake)",deg,-50,80B16B,,yes,6E3D4
+03C,,"Variable Valve Timing (VVT) Advance Angle Amount (Right, Intake)",deg,-50,80B16C,,yes,6E3D4
+0D3,,Air/Fuel Adjust Voltage,V,/50,-,,not supported,0E7C4 10D00
+0D2,,Rear O2 Sensor Heater Voltage,V,/50,-,,not supported,0E7C4 10D00
+0D1,,Air/Fuel Learning #3,%,-128/128*100,-,,not supported,0E7C4 10D00
+0D0,,Air/Fuel Correction #3,%,-64/128*10,80B110,,yes,3F0EC
+047,,Air/Fuel Sensor #2 Lambda,(none),/128,-,,not supported,0E7C4 10D00
+046,,Air/Fuel Sensor #1 Lambda,(none),/128,80B14E,,yes,3F058
+045,,Air/Fuel Sensor #2 Resistance,ohms,*1,-,,not supported,0E7C4 10D00
+044,,Air/Fuel Sensor #1 Resistance,ohms,*1,805115,,yes,39F8C
+04F,,Turbine Revolution Speed,rpm,*32,-,,not supported,0E7C4 10D00
+04E,,Throttle Sensor Voltage,V,/45,-,,not supported,0E7C4 10D00
+04D,,Transfer Duty Ratio,%,/2,-,,not supported,0E7C4 10D00
+04C,,Lock Up Duty Ratio,%,/2,-,,not supported,0E7C4 10D00
+04B,,Line Pressure Duty Ratio,%,/2,-,,not supported,0E7C4 10D00
+04A,,Gear Position,gear,+1,-,,not supported,0E7C4 10D00
+049,,ATF Temperature,°C,"lookup ""0=-60,1=-60,2=-51,...,255=373"" (256 entries; NOT transcribed, see source line)",-,,not supported,0E7C4 10D00
+048,,Front Wheel Speed,km/h,*1,-,,not supported,0E7C4 10D00
+057,,Low Clutch Duty,%,/2,-,,not supported,0E7C4 10D00
+056,,ATF Temperature,°C,-50,-,,not supported,0E7C4 10D00
+055,,Lateral G Sensor Voltage,V,/50,-,,not supported,0E7C4 10D00
+054,,Air/Fuel Sensor #2 Heater Current,A,/10,-,,not supported,0E7C4 10D00
+053,,Air/Fuel Sensor #1 Heater Current,A,/10,80B0B4,,yes,15C8C
+052,,Manifold Pressure Sensor Voltage,V,/50,-,,not supported,0E7C4 10D00
+051,,Rear Wheel Speed,km/h,*1,-,,not supported,0E7C4 10D00
+050,,Brake Clutch Duty Ratio,%,/2,-,,not supported,0E7C4 10D00
+05F,,Center Differential Indicate Current,A,/32,-,,not supported,0E7C4 10D00
+05E,,Center Differential Real Current,A,/32,-,,not supported,0E7C4 10D00
+05D,,AT Turbine Speed 2,rpm,*32,-,,not supported,0E7C4 10D00
+05C,,AT Turbine Speed 1,rpm,*32,-,,not supported,0E7C4 10D00
+05B,,Voltage Center Differential Switch,V,/51,-,,not supported,0E7C4 10D00
+05A,,ATF Temperature 2,°C,-50,-,,not supported,0E7C4 10D00
+059,,Low & Reverse Brake (L&R B) Duty,%,/2,-,,not supported,0E7C4 10D00
+058,,High Clutch Duty,%,/2,-,,not supported,0E7C4 10D00
+0FB,,Throttle Motor Voltage,V,*2/25,8055FC,,yes,16140
+0FA,,Throttle Motor Duty,%,-128/128*100,80B15F,,yes,3F1C4
+16B,,Throttle Sensor Closed Voltage,V,/50,80B164,,yes,3F1C4
+16A,,SI-Drive Mode,(enum),"0=---,1=S,2=S#,3=I,8=S#,16=I",-,,not supported,0E7C4 10D00
+107,,Exhaust Gas Temperature 2,°C,*5+200,-,,not supported,0E7C4 10D00
+106,,Exhaust Gas Temperature,°C,*5+200,-,,not supported,0E7C4 10D00
+105,,Fuel Pressure,kPa,*2,-,,not supported,0E7C4 10D00
+103,,Main-Accelerator Sensor Voltage,V,/50,80B15B,,yes,3F1C4
+102,,Sub-Accelerator Sensor Voltage,V,/50,80B15C,,yes,3F1C4
+101,,Main-Throttle Sensor Voltage,V,/50,80B161,,yes,3F1C4
+100,,Sub-Throttle Sensor Voltage,V,/50,80B162,,yes,3F1C4
+173,172,Fuel Tank Air Presser Pressure,MPa,/100,-,,not supported,0E7C4 10D00
+10F,10E,Odometer,km,*2,-,,not supported,0E7C4 10D00
+10D,,Fuel Level Sensor Resistance,ohms,*4/2,80B0C6,,yes,3F318
+10C,,Air/Fuel Learning #4,%,-128/128*100,-,,not supported,0E7C4 10D00
+10B,,Air/Fuel Correction #4,%,-64/128*10,-,,not supported,0E7C4 10D00
+10A,,Memorized Cruise Speed,km/h,*1,80B163,,yes,3F1C4
+183,182,Secondary Air Flow,g/s,/100,80B09B,80B09A,yes,3F3C4
+108,,Secondary Air Piping Pressure,kPa,*1,80B174,,yes,3F3C4
+117,,Oil Switching Solenoid Valve (OSV) Current (Left),mA,*32,-,,not supported,0E7C4 10D00
+116,,Oil Switching Solenoid Valve (OSV) Current (Right),mA,*32,-,,not supported,0E7C4 10D00
+115,,Oil Switching Solenoid Valve (OSV) Duty (Left),%,/255*100,-,,not supported,0E7C4 10D00
+114,,Oil Switching Solenoid Valve (OSV) Duty (Right),%,/255*100,-,,not supported,0E7C4 10D00
+113,,Oil Temperature,°C,-40,-,,not supported,0E7C4 10D00
+11E,,VVL Lift Mode,(none),*1,-,,not supported,0E7C4 10D00
+11D,,"OCV Current (Left, Exhaust)",mA,*32,-,,not supported,0E7C4 10D00
+11C,,"OCV Current (Right, Exhaust)",mA,*32,-,,not supported,0E7C4 10D00
+11B,,"OCV Duty (Left, Exhaust)",%,/255*100,-,,not supported,0E7C4 10D00
+11A,,"OCV Duty (Right, Exhaust)",%,/255*100,-,,not supported,0E7C4 10D00
+119,,"VVT Retard Angle (Left, Exhaust)",deg,-50,-,,not supported,0E7C4 10D00
+118,,"VVT Retard Angle (Right, Exhaust)",deg,-50,-,,not supported,0E7C4 10D00
+147,,Yaw Rate Sensor Voltage,V,/51,-,,not supported,0E7C4 10D00
+146,,AWD Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+145,,L/U Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+144,,P/L Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+143,,I/C Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+142,,F/B Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+141,,D/C Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+140,,H&LR/C Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+14F,,Yaw Rate & G Sensor Reference Voltage,V,/51,-,,not supported,0E7C4 10D00
+14E,,AWD Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+14D,,L/U Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+14C,,P/L Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+14B,,I/C Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+14A,,F/B Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+149,,D/C Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+148,,H&LR/C Solenoid Valve Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+186,,Fwd/B Solenoid Valve Target Pressure,kPa,*10,-,,not supported,0E7C4 10D00
+185,,Fwd/B Solenoid Valve Current,A,/255,-,,not supported,0E7C4 10D00
+15A,08D,Steering Angle Sensor,deg,s16*1,-,,not supported,0E7C4 10D00
+13F,,Wheel Speed Rear Left,km/h,*1,-,,not supported,0E7C4 10D00
+13E,,Wheel Speed Rear Right,km/h,*1,-,,not supported,0E7C4 10D00
+13D,,Wheel Speed Front Left,km/h,*1,-,,not supported,0E7C4 10D00
+13C,,Wheel Speed Front Right,km/h,*1,-,,not supported,0E7C4 10D00
+199,,Knocking Correction,deg,-128/4,80B10F,,yes,12DB4 28000
+0F9,,Learned Ignition Timing Correction,deg,/16,80B138,,yes,28000
+0F8,,Roughness Monitor Cylinder #6,(none),*1,-,,not supported,0E7C4 10D00
+0EF,,Roughness Monitor Cylinder #5,(none),*1,-,,not supported,0E7C4 10D00
+0D9,,Roughness Monitor Cylinder #4,(none),*1,804954,,yes,63128
+0D8,,Roughness Monitor Cylinder #3,(none),*1,804953,,yes,63128
+0CF,,Roughness Monitor Cylinder #2,(none),*1,804952,,yes,63128
+0CE,,Roughness Monitor Cylinder #1,(none),*1,804951,,yes,63128
+19A,,Fuel Tank Pressure,kPa,-128/20,-,,not supported,0E7C4 10D00
+1E9,,Exhaust Gas Recirculation (EGR) Valve Opening Angle,deg,-50,-,,not supported,0E7C4 10D00
+1E8,,Exhaust Gas Recirculation (EGR) Target Valve Opening Angle,deg,-50,-,,not supported,0E7C4 10D00
+1E7,,Air Mass,mg/cyl,*10,-,,not supported,0E7C4 10D00
+1E6,,Target Intake Air Amount,mg/cyl,*10,-,,not supported,0E7C4 10D00
+1E5,,Target Intake Manifold Pressure,kPa,*1,-,,not supported,0E7C4 10D00
+1E4,,Number of Times Injected,(none),*1,-,,not supported,0E7C4 10D00
+1E3,1E2,Final Injection Amount,mm³,/256,-,,not supported,0E7C4 10D00
+1E1,,Main Injection Period,°CA,/5-15,-,,not supported,0E7C4 10D00
+1F7,1F6,Target Fuel Pump Current,mA,*1,-,,not supported,0E7C4 10D00
+1F5,,Electric Power Steering Current,A,*1,-,,not supported,0E7C4 10D00
+1F0,,Boost Pressure Feedback,%,-128,-,,not supported,0E7C4 10D00
+1EF,1EE,Target Engine Speed,rpm,/4,-,,not supported,0E7C4 10D00
+1ED,,Intake Air Temperature (combined),°C,-40,-,,not supported,0E7C4 10D00
+1EC,,Common Rail Pressure,MPa,*1,-,,not supported,0E7C4 10D00
+1EB,,Common Rail Target Pressure,MPa,*1,-,,not supported,0E7C4 10D00
+1EA,,Exhaust Gas Recirculation (EGR) Duty,%,*1,-,,not supported,0E7C4 10D00
+1F4,,Drivers Control Center Differential (DCCD) Mode,(none),*1,-,,not supported,0E7C4 10D00
+1F3,,Drivers Control Center Differential (DCCD) Torque Allocation,(none),*1,-,,not supported,0E7C4 10D00
+1F2,,Lateral G,m/s²,s8*1.0862,-,,not supported,0E7C4 10D00
+1F1,,Yaw Rate,deg/s,s8*0.19118,-,,not supported,0E7C4 10D00
+1FB,1FA,Mileage after Injector Learning,km,*5,-,,not supported,0E7C4 10D00
+1F9,1F8,Actual Fuel Pump Current,mA,*1,-,,not supported,0E7C4 10D00

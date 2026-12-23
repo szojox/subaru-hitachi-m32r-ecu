@@ -1,0 +1,13 @@
+words (hex),meaning,functions,evidence
+05,fault memory valid mark,2E9B0,code
+06-25,"stored faults, RAM copy from 80B1AC",2E9B0,code
+2A,sum of the fault words,2F880,code
+2B-42,monitor states and learned data,2EFC8,code
+46,sum of words 2B-42,2F880,hardware (sum matches)
+70-73,RAM copy from 80B26C,2E9B0,code
+75,sum of words 70-73,2F880,code
+76,valid mark,2EFC8,code
+82,single word,2F898,code
+84-8C,"VIN, 17 ASCII characters and a zero",2F8F4,hardware
+8D,sum of words 84-8C,2F8F4,hardware (sum matches)
+8F,single word,2EFC8,code
